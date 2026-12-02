@@ -1,5 +1,6 @@
 """
 FastAPI入口 — 法律Agent系统REST API + SSE流式响应
+我是一个基于LangChain和OpenAI API的法律智能Agent系统，支持REST API和SSE流式响应。
 """
 
 from __future__ import annotations
