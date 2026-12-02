@@ -23,12 +23,15 @@ from memory.short_term import ShortTermMemory
 from memory.long_term import LongTermMemory
 from mcp.mcp_server import MCPToolServer, create_default_tools
 from tracing.otel_config import init_tracer, AgentMetrics, set_global_metrics, get_global_metrics
-
+# 配置初始化
 load_dotenv()
 
+# 创建全局内存实例
 
 working_memory = WorkingMemory()
+# 创建短期内存实例
 short_term_memory = ShortTermMemory(redis_url=os.getenv("REDIS_URL", "redis://localhost:6379/0"))
+# 创建长期内存实例
 long_term_memory = LongTermMemory(index_path=os.getenv("FAISS_INDEX_PATH", "./vector_store/faiss_index"))
 mcp_server = create_default_tools(MCPToolServer())
 graph = None
